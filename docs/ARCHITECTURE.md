@@ -1,30 +1,8 @@
 # Architecture
 
-## Purpose
+`goggufinspector` is a single package plus `cmd/gguf-inspector`, a thin `main` that calls `Run`.
 
-`github.com/Trysac/u1503-go-gguf-inspector` is a small, dependency-free Go library: Go CLI that reads the header of a GGUF file and reports architecture, parameter count, quantization and context length, with an estimate of whether it fits in available RAM
-
-## Shape
-
-```text
-caller code --> package goggufinspector (repository root)
-                    |
-                    +-- pure functions, no I/O, no global mutable state
-                    +-- internal/ (optional private helpers)
-```
-
-- **Public API**: every exported identifier of the root package. Unexported identifiers and
-  `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
-  custom one) instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- `ParseHeader(io.Reader)` streams the GGUF header through a size-limited `bufio.Reader`. Metadata scalars and strings are kept; arrays are skipped without allocation. Tensor infos are validated (dimension count, element and byte overflow, known ggml type, block alignment).
+- `Summarize` totals parameters and weight bytes with overflow checks, picks the quantization holding most parameters and estimates RAM fit (weights plus 10 %).
+- All failures are `*Error` values with stable codes (`bad_magic`, `unsupported_version`, `truncated`, `limit_exceeded`, `malformed`, `io_error`); `errors.Is` matches by code.
+- Counts from the header are checked against limits before any loop or allocation, so a count of 4294967295 entries is rejected immediately.
