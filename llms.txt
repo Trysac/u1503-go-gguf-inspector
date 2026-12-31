@@ -1,16 +1,15 @@
 # go-gguf-inspector
 
-> Go CLI that reads the header of a GGUF file and reports architecture, parameter count, quantization and context length, with an estimate of whether it fits in available RAM Go module `github.com/Trysac/u1503-go-gguf-inspector`, package `goggufinspector`, MIT licensed,
-> Go >= 1.23, standard library only.
+> Go CLI and library that reads the header of a GGUF file and reports architecture, parameter count, quantization, bits per weight and context length, with an estimate of whether the weights fit in available RAM. Go module `github.com/Trysac/u1503-go-gguf-inspector`, package `goggufinspector`. Go >= 1.23, standard library only.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [README](README.md): problem, install, usage, public API, limits
 - [Architecture](docs/ARCHITECTURE.md): shape of the package and its public API
+- [Security](docs/SECURITY.md): threat model
 - [Testing](docs/TESTING.md): how to run and extend the tests
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Project](docs/PROJECT.md): objective, scope and out of scope

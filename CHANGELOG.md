@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added gguf-inspector CLI and goggufinspector library that read GGUF headers safely and report architecture, parameters, quantization, context length and RAM fit.
 - Initial project structure from the factory utility template.
